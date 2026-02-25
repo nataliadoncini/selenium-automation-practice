@@ -7,6 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.GoogleHomePage;
 
 public class GoogleTest {
     WebDriver driver;
@@ -17,19 +18,20 @@ public class GoogleTest {
         driver = new ChromeDriver();
     }
 
+
     @Test
-    public void validarTituloGoogle() {
+    public void validarBusquedaProfesional() {
+        // 1. Navegar a Google
         driver.get("https://www.google.com");
 
-        // Buscamos el cuadro de búsqueda
-        WebElement searchBox = driver.findElement(By.name("q"));
+        // 2. CREAR EL OBJETO DE LA PÁGINA (Aquí es donde conectamos todo)
+        GoogleHomePage google = new GoogleHomePage(driver);
 
-        // Escribimos y enviamos
-        searchBox.sendKeys("Selenium automation");
-        searchBox.submit();
+        // 3. USAR LOS MÉTODOS QUE CREASTE (¡Mucho más limpio!)
+        google.escribirBusqueda("Page Object Model con Selenium");
+        google.enviarBusqueda();
 
-        // Imprimimos el título final para ver que cambió
-        System.out.println("El título final es: " + driver.getTitle());
+        System.out.println("Test ejecutado con arquitectura POM exitosamente.");
     }
 
     @AfterMethod

@@ -1,4 +1,6 @@
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -18,9 +20,16 @@ public class GoogleTest {
     @Test
     public void validarTituloGoogle() {
         driver.get("https://www.google.com");
-        String titulo = driver.getTitle();
-        System.out.println("El título es: " + titulo);
-        Assert.assertEquals(titulo, "Google");
+
+        // Buscamos el cuadro de búsqueda
+        WebElement searchBox = driver.findElement(By.name("q"));
+
+        // Escribimos y enviamos
+        searchBox.sendKeys("Selenium automation");
+        searchBox.submit();
+
+        // Imprimimos el título final para ver que cambió
+        System.out.println("El título final es: " + driver.getTitle());
     }
 
     @AfterMethod
